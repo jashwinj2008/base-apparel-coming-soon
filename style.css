@@ -1,0 +1,226 @@
+/* --- Style Guide Variables --- */
+:root {
+    /* Primary */
+    --clr-primary-desaturated-red: hsl(0, 36%, 70%);
+    --clr-primary-soft-red: hsl(0, 93%, 68%);
+    
+    /* Neutral */
+    --clr-neutral-dark-grayish-red: hsl(0, 6%, 24%);
+    
+    /* Gradients */
+    --grad-bg: linear-gradient(135deg, hsl(0, 0%, 100%), hsl(0, 100%, 98%));
+    --grad-btn: linear-gradient(135deg, hsl(0, 80%, 86%), hsl(0, 74%, 74%));
+    
+    /* Active/Hover State Gradients (Lighter version of button) */
+    --grad-btn-hover: linear-gradient(135deg, hsl(0, 80%, 86%), hsl(0, 74%, 80%));
+}
+
+/* --- Global Reset & Typography --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    /* Font family and 16px base size from style guide */
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--clr-primary-desaturated-red);
+    background: var(--grad-bg);
+    min-height: 100vh;
+}
+
+/* Base layout */
+.container {
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Header / Logo --- */
+.mobile-header {
+    padding: 2rem;
+}
+
+.desktop-header {
+    display: none; 
+}
+
+.logo {
+    width: 120px;
+}
+
+/* --- Hero Image --- */
+.hero-image {
+    width: 100%;
+}
+
+.hero-image img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+/* --- Text Content --- */
+.content {
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+h1 {
+    color: var(--clr-neutral-dark-grayish-red);
+    font-size: 2.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.7rem;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    font-weight: 600; /* Style guide weight */
+}
+
+.font-light {
+    font-weight: 300; /* Style guide weight */
+    color: var(--clr-primary-desaturated-red);
+}
+
+p {
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+/* --- Interactive Form --- */
+.email-form {
+    position: relative;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+input {
+    width: 100%;
+    padding: 1rem 1.5rem;
+    border: 1px solid var(--clr-primary-desaturated-red);
+    border-radius: 30px;
+    background: transparent;
+    font-family: inherit;
+    color: var(--clr-neutral-dark-grayish-red);
+    outline: none;
+    transition: border 0.3s;
+}
+
+input::placeholder {
+    color: var(--clr-primary-desaturated-red);
+    opacity: 0.7;
+}
+
+/* Button & Hover States (README requirement) */
+button {
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 100%;
+    width: 80px;
+    border: none;
+    border-radius: 30px;
+    background: var(--grad-btn);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 20px rgba(206, 151, 151, 0.4);
+}
+
+button:hover, 
+button:focus {
+    background: var(--grad-btn-hover);
+    box-shadow: 0 15px 25px rgba(206, 151, 151, 0.7);
+    transform: scale(1.05);
+}
+
+/* --- Error States (Triggered by JS) --- */
+.error-icon {
+    position: absolute;
+    right: 90px; 
+    display: none; 
+}
+
+.error-msg {
+    color: var(--clr-primary-soft-red);
+    text-align: left;
+    padding-left: 1.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    display: none; 
+}
+
+/* Classes applied when form fails validation */
+.email-form.error-active input {
+    border: 2px solid var(--clr-primary-soft-red);
+}
+
+.email-form.error-active .error-icon,
+.email-form.error-active .error-msg {
+    display: block; 
+}
+
+/* --- Desktop Layout (Min width 800px, maxes out at 1440px per style guide) --- */
+@media (min-width: 800px) {
+    body {
+        /* Merge background pattern with the style guide gradient */
+        background: url('images/bg-pattern-desktop.svg') left top no-repeat, var(--grad-bg);
+        background-size: 60vw 100vh, cover;
+    }
+
+    .container {
+        flex-direction: row;
+        min-height: 100vh;
+        max-width: 1440px; /* Style Guide Maximum Desktop Width */
+        margin: 0 auto;
+    }
+
+    .mobile-header {
+        display: none;
+    }
+
+    .desktop-header {
+        display: block;
+        margin-bottom: 6rem;
+    }
+
+    .logo {
+        width: 160px;
+    }
+
+    .content {
+        flex: 1;
+        padding: 4rem 10%;
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .hero-image {
+        flex: 0 0 42%;
+        order: 2; 
+    }
+
+    .hero-image img {
+        height: 100vh;
+    }
+
+    h1 {
+        font-size: 4rem;
+        letter-spacing: 1rem;
+    }
+
+    .email-form {
+        margin: 0; 
+    }
+}

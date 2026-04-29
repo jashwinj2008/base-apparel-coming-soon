@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+    <title>Frontend Mentor | Base Apparel coming soon page</title>
+    
+    <!-- Style Guide Font: Josefin Sans (Weights: 300, 400, 600) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+        <!-- Mobile Header (Logo on top for 375px layout) -->
+        <header class="mobile-header">
+            <img src="images/logo.svg" alt="Base Apparel Logo" class="logo">
+        </header>
+
+        <!-- Responsive Hero Image (Swaps at tablet/desktop breakpoints) -->
+        <picture class="hero-image">
+            <source media="(min-width: 800px)" srcset="images/hero-desktop.jpg">
+            <img src="images/hero-mobile.jpg" alt="Woman modeling Base Apparel clothing">
+        </picture>
+
+        <!-- Main Text & Form Content -->
+        <section class="content">
+            <!-- Desktop Header (Logo inside content for 1440px layout) -->
+            <header class="desktop-header">
+                <img src="images/logo.svg" alt="Base Apparel Logo" class="logo">
+            </header>
+
+            <h1><span class="font-light">We're</span><br>coming<br>soon</h1>
+            
+            <p>Hello fellow shoppers! We're currently building our new fashion store. Add your email below to stay up-to-date with announcements and our launch deals.</p>
+
+            <!-- Interactive Form -->
+            <form id="email-form" class="email-form" novalidate>
+                <div class="input-wrapper">
+                    <input type="email" id="email-input" placeholder="Email Address" aria-label="Email Address">
+                    <img src="images/icon-error.svg" alt="Error Icon" class="error-icon" id="error-icon">
+                    <button type="submit" aria-label="Submit Email">
+                        <img src="images/icon-arrow.svg" alt="Submit Arrow">
+                    </button>
+                </div>
+                <!-- Error Message (Controlled by JS) -->
+                <small class="error-msg" id="error-msg">Please provide a valid email</small>
+            </form>
+        </section>
+    </main>
+
+    <!-- JavaScript for README.md strict error handling -->
+    <script src="script.js"></script>
+</body>
+</html>
